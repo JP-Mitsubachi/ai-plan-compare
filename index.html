@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI法人プラン比較 — Claude / Manus / Gemini</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: #f5f6f8;
+      color: #1a1a2e;
+      padding: 40px 20px 80px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    /* ===== カード3列 ===== */
+    .cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 300px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      border-top: 5px solid var(--accent);
+    }
+
+    .card-claude  { --accent: #d97706; }
+    .card-manus   { --accent: #2563eb; }
+    .card-gemini  { --accent: #16a34a; }
+
+    .card-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .card-tagline {
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 16px;
+    }
+
+    .card-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .card-price-sub {
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    .card-features {
+      list-style: none;
+      font-size: 0.85rem;
+      line-height: 1.9;
+    }
+
+    .card-features li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ===== 比較テーブル ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 48px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      font-size: 0.88rem;
+    }
+
+    thead tr {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    thead th {
+      padding: 14px 18px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    thead th:first-child { width: 22%; }
+
+    tbody tr:nth-child(even) { background: #f9fafb; }
+
+    tbody td {
+      padding: 13px 18px;
+      vertical-align: top;
+      border-bottom: 1px solid #eee;
+      line-height: 1.6;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: #444;
+      white-space: nowrap;
+    }
+
+    /* ===== 料金シミュレーション ===== */
+    .sim-section {
+      max-width: 960px;
+      margin: 0 auto 48px;
+    }
+
+    .sim-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .sim-tab {
+      padding: 8px 24px;
+      border-radius: 30px;
+      border: 2px solid #ddd;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: #555;
+    }
+
+    .sim-tab.active, .sim-tab:hover {
+      background: #1a1a2e;
+      border-color: #1a1a2e;
+      color: #fff;
+    }
+
+    .sim-panel { display: none; }
+    .sim-panel.active { display: block; }
+
+    .sim-cards {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .sim-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 22px;
+      width: 280px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-left: 4px solid var(--accent);
+    }
+
+    .sim-card-claude { --accent: #d97706; }
+    .sim-card-manus  { --accent: #2563eb; }
+    .sim-card-gemini { --accent: #16a34a; }
+
+    .sim-service {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed #eee;
+      color: #555;
+    }
+
+    .sim-row:last-of-type { border-bottom: none; }
+
+    .sim-total {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sim-total-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #333;
+    }
+
+    .sim-total-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .sim-total-sub {
+      font-size: 0.72rem;
+      color: #aaa;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .sim-note {
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    /* ===== こんな会社向け ===== */
+    .recommend {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 960px;
+      margin: 0 auto 48px;
+    }
+
+    .rec-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 20px;
+      width: 290px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+
+    .rec-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .rec-card p {
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .rec-claude  { --accent: #d97706; }
+    .rec-manus   { --accent: #2563eb; }
+    .rec-gemini  { --accent: #16a34a; }
+
+    /* ===== 注釈 ===== */
+    .note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aaa;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .note a { color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <h1>AI法人プラン 比較ガイド</h1>
+  <p class="subtitle">Claude・Manus・Gemini — 2026年3月時点の情報をもとに作成</p>
+
+  <!-- ===== カード ===== -->
+  <p class="section-label">各サービスのひとことまとめ</p>
+  <div class="cards">
+
+    <div class="card card-claude">
+      <div class="card-logo">Claude（Anthropic）</div>
+      <div class="card-tagline">文章・コードの質を上げたい組織向け</div>
+      <div class="card-price">$25〜 / 人・月<br><span style="font-size:1rem;">（約3,750円〜）</span></div>
+      <div class="card-price-sub">Teamプラン（年払い）。Enterpriseは$20+従量課金</div>
+      <ul class="card-features">
+        <li>高精度な文章作成・要約・翻訳</li>
+        <li>コーディング支援（Claude Code）</li>
+        <li>プロジェクト管理・ナレッジ共有</li>
+        <li>Slack・Google Workspace連携</li>
+        <li>SSO・監査ログ（Enterpriseのみ）</li>
+      </ul>
+    </div>
+
+    <div class="card card-manus">
+      <div class="card-logo">Manus</div>
+      <div class="card-tagline">業務を丸ごと自動化したい組織向け</div>
+      <div class="card-price">クレジット制</div>
+      <div class="card-price-sub">チームで共有プール。詳細は要問合せ</div>
+      <ul class="card-features">
+        <li>指示するだけで調査〜納品まで自動実行</li>
+        <li>最大20タスクを同時並列処理</li>
+        <li>スライド・画像・アプリ自動生成</li>
+        <li>GitHub・Notion・Slack連携</li>
+        <li>SOC 2準拠・学習データ利用なし</li>
+      </ul>
+    </div>
+
+    <div class="card card-gemini">
+      <div class="card-logo">Gemini Enterprise（Google）</div>
+      <div class="card-tagline">Googleツールを使っている組織向け</div>
+      <div class="card-price">$14〜 / 人・月<br><span style="font-size:1rem;">（約2,100円〜）</span></div>
+      <div class="card-price-sub">Business版（年払い）。Standard以上はカスタム</div>
+      <ul class="card-features">
+        <li>Gmail・Docs・Sheets・Meetに直接AI搭載</li>
+        <li>社内データを使った検索・分析</li>
+        <li>ノーコードでAIエージェント作成</li>
+        <li>Deep Research・NotebookLM利用可</li>
+        <li>Google Workspace準拠のセキュリティ</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ===== 料金シミュレーション ===== -->
+  <p class="section-label">料金シミュレーション</p>
+  <h2>何人で契約したらいくらかかる？</h2>
+
+  <div class="sim-section">
+    <div class="sim-tabs">
+      <button class="sim-tab active" onclick="showSim('s2', this)">2人で契約</button>
+      <button class="sim-tab" onclick="showSim('s5', this)">5人で契約</button>
+      <button class="sim-tab" onclick="showSim('s10', this)">10人で契約</button>
+    </div>
+
+    <!-- 2人 -->
+    <div class="sim-panel active" id="s2">
+      <div class="sim-cards">
+
+        <div class="sim-card sim-card-claude">
+          <div class="sim-service">🟠 Claude（Teamプラン・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$25（約3,750円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>2人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$50（約7,500円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約9万円</span>
+          </div>
+          <div class="sim-total-sub">$600 × 150円 = 90,000円</div>
+          <p class="sim-note">※ 最低5名からの契約が必要。2名の場合はProプラン（$20/人・月）が現実的な選択肢。</p>
+        </div>
+
+        <div class="sim-card sim-card-manus">
+          <div class="sim-service">🔵 Manus（Teamプラン）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>クレジット制（要問合せ）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>2人</span></div>
+          <div class="sim-row"><span>クレジットプール</span><span>2人分を共有</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">月額目安</span>
+            <span class="sim-total-price">要問合せ</span>
+          </div>
+          <div class="sim-total-sub">公式サイトよりお問い合わせください</div>
+          <p class="sim-note">※ 個人Proプランは$39/月（約5,850円）。2人なら$78（約11,700円）/月が目安。</p>
+        </div>
+
+        <div class="sim-card sim-card-gemini">
+          <div class="sim-service">🟢 Gemini Enterprise Business（年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$14（約2,100円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>2人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$28（約4,200円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約5万円</span>
+          </div>
+          <div class="sim-total-sub">$336 × 150円 = 50,400円</div>
+          <p class="sim-note">※ 1名から契約可能。Google Workspaceの別途契約は含まず。</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5人 -->
+    <div class="sim-panel" id="s5">
+      <div class="sim-cards">
+
+        <div class="sim-card sim-card-claude">
+          <div class="sim-service">🟠 Claude（Teamプラン・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$25（約3,750円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>5人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$125（約18,750円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約22.5万円</span>
+          </div>
+          <div class="sim-total-sub">$1,500 × 150円 = 225,000円</div>
+          <p class="sim-note">※ Teamプランは最低5名から。5名がちょうど最小契約単位。</p>
+        </div>
+
+        <div class="sim-card sim-card-manus">
+          <div class="sim-service">🔵 Manus（個人Proプラン×5人の参考値）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$39（約5,850円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>5人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$195（約29,250円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計（参考）</span>
+            <span class="sim-total-price">約35万円</span>
+          </div>
+          <div class="sim-total-sub">$2,340 × 150円 = 351,000円</div>
+          <p class="sim-note">※ Teamプランはクレジット共有でより効率的になる場合あり。詳細は要問合せ。</p>
+        </div>
+
+        <div class="sim-card sim-card-gemini">
+          <div class="sim-service">🟢 Gemini Enterprise Business（年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$14（約2,100円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>5人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$70（約10,500円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約12.6万円</span>
+          </div>
+          <div class="sim-total-sub">$840 × 150円 = 126,000円</div>
+          <p class="sim-note">※ Google Workspaceの別途契約は含まず。</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 10人 -->
+    <div class="sim-panel" id="s10">
+      <div class="sim-cards">
+
+        <div class="sim-card sim-card-claude">
+          <div class="sim-service">🟠 Claude（Teamプラン・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$25（約3,750円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>10人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$250（約37,500円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約45万円</span>
+          </div>
+          <div class="sim-total-sub">$3,000 × 150円 = 450,000円</div>
+          <p class="sim-note">※ 20名を超える場合はEnterpriseプラン（$20/人+従量課金）が割安になる可能性あり。</p>
+        </div>
+
+        <div class="sim-card sim-card-manus">
+          <div class="sim-service">🔵 Manus（個人Proプラン×10人の参考値）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$39（約5,850円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>10人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$390（約58,500円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計（参考）</span>
+            <span class="sim-total-price">約70万円</span>
+          </div>
+          <div class="sim-total-sub">$4,680 × 150円 = 702,000円</div>
+          <p class="sim-note">※ Teamプランではクレジット共有により、使用量に応じてコスト最適化が可能。</p>
+        </div>
+
+        <div class="sim-card sim-card-gemini">
+          <div class="sim-service">🟢 Gemini Enterprise Business（年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$14（約2,100円）</span></div>
+          <div class="sim-row"><span>アカウント数</span><span>10人</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$140（約21,000円）</span></div>
+          <div class="sim-total">
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約25.2万円</span>
+          </div>
+          <div class="sim-total-sub">$1,680 × 150円 = 252,000円</div>
+          <p class="sim-note">※ Google Workspaceの別途契約は含まず。</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 比較テーブル ===== -->
+  <p class="section-label">詳細比較</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>🟠 Claude</th>
+          <th>🔵 Manus</th>
+          <th>🟢 Gemini</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>月額料金（目安）</td>
+          <td>$25〜/人<br>（約3,750円〜）</td>
+          <td>クレジット制<br>（要問合せ）</td>
+          <td>$14〜/人<br>（約2,100円〜）</td>
+        </tr>
+        <tr>
+          <td>何ができるか（一言）</td>
+          <td>高精度な文章・コード作業を補助する「優秀な部下」</td>
+          <td>指示するだけで仕事を完結させる「自律型エージェント」</td>
+          <td>Googleアプリ全体にAIが溶け込む「インフラ強化」</td>
+        </tr>
+        <tr>
+          <td>得意なこと</td>
+          <td>長文の要約・翻訳・コーディング・複雑な推論</td>
+          <td>リサーチ→分析→資料作成→アプリ構築を一気通貫</td>
+          <td>メール作成・議事録・スライド・社内データ検索</td>
+        </tr>
+        <tr>
+          <td>使い方のイメージ</td>
+          <td>チャット画面で質問・指示する</td>
+          <td>タスクを投げると自動で完成物を返してくれる</td>
+          <td>GmailやDocsを開くとAIが横にいる</td>
+        </tr>
+        <tr>
+          <td>既存ツール連携</td>
+          <td>Slack・Google Workspace・Microsoft 365</td>
+          <td>GitHub・Notion・Slack・Google Calendar</td>
+          <td>Google全製品・Salesforce・Microsoft 365</td>
+        </tr>
+        <tr>
+          <td>セキュリティ</td>
+          <td>SSO・監査ログ・HIPAA対応（Enterprise）</td>
+          <td>SOC 2準拠・学習データ利用なし</td>
+          <td>Google Workspace準拠・VPC制御（上位プラン）</td>
+        </tr>
+        <tr>
+          <td>向いている規模</td>
+          <td>5名〜大規模</td>
+          <td>チーム〜大規模</td>
+          <td>1名〜大規模（300名以上はEnterpriseへ）</td>
+        </tr>
+        <tr>
+          <td>学習コスト</td>
+          <td>低〜中（チャット形式で直感的）</td>
+          <td>中（タスク設計に慣れが必要）</td>
+          <td>低（使い慣れたGoogleアプリの延長）</td>
+        </tr>
+        <tr>
+          <td>無料トライアル</td>
+          <td>なし（個人Freeプランあり）</td>
+          <td>あり（Freeプランあり）</td>
+          <td>30日間無料トライアルあり</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== こんな会社向け ===== -->
+  <h2>どの会社に向いている？</h2>
+  <div class="recommend">
+
+    <div class="rec-card rec-claude">
+      <h3>🟠 Claudeはこんな組織に</h3>
+      <p>
+        資料作成・契約書レビュー・コード開発など、<strong>「質の高いアウトプット」</strong>を求める業務が多い組織。セキュリティ要件が厳しい業界（医療・法務・金融）にも対応可能。
+      </p>
+    </div>
+
+    <div class="rec-card rec-manus">
+      <h3>🔵 Manusはこんな組織に</h3>
+      <p>
+        市場調査・競合分析・レポート作成など、<strong>「一連の業務を丸ごと自動化」</strong>したい組織。少人数でも大量のタスクをこなしたいスタートアップや成長企業に特に向いている。
+      </p>
+    </div>
+
+    <div class="rec-card rec-gemini">
+      <h3>🟢 Geminiはこんな組織に</h3>
+      <p>
+        すでに<strong>Google Workspaceを全社導入済み</strong>の組織。追加ツールを入れずに、今使っているGmail・Docs・Meetをそのまま賢くしたい場合に最も費用対効果が高い。
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ===== 注釈 ===== -->
+  <p class="note">
+    ※ 料金は2026年3月時点の公式情報をもとに作成。1ドル＝150円換算。<br>
+    実際の契約金額は規模・契約条件により異なります。最新情報は各社公式サイトをご確認ください。<br>
+    Manus Teamプランの詳細料金は <a href="https://manus.im/team" target="_blank">manus.im/team</a> よりお問合せください。
+  </p>
+
+  <script>
+    function showSim(id, btn) {
+      document.querySelectorAll('.sim-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.sim-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
