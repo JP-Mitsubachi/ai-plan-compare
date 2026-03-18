@@ -257,6 +257,138 @@
       line-height: 1.6;
     }
 
+    /* ===== 個人vs法人 ===== */
+    .pvb-section {
+      max-width: 960px;
+      margin: 0 auto 48px;
+    }
+
+    .pvb-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .pvb-tab {
+      padding: 8px 24px;
+      border-radius: 30px;
+      border: 2px solid #ddd;
+      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: #555;
+    }
+
+    .pvb-tab.active, .pvb-tab:hover {
+      background: #1a1a2e;
+      border-color: #1a1a2e;
+      color: #fff;
+    }
+
+    .pvb-panel { display: none; }
+    .pvb-panel.active { display: block; }
+
+    .pvb-grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pvb-block {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 22px;
+      width: 440px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+
+    .pvb-block h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .pvb-plan-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px dashed #eee;
+      font-size: 0.85rem;
+      gap: 12px;
+    }
+
+    .pvb-plan-row:last-child { border-bottom: none; }
+
+    .pvb-plan-name {
+      font-weight: 600;
+      color: #333;
+      min-width: 90px;
+    }
+
+    .pvb-plan-price {
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .pvb-plan-price .price-main {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pvb-plan-price .price-sub {
+      font-size: 0.75rem;
+      color: #888;
+      display: block;
+    }
+
+    .pvb-plan-desc {
+      font-size: 0.78rem;
+      color: #777;
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .pvb-diff-box {
+      margin-top: 16px;
+      background: #fef9ec;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.83rem;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .pvb-diff-box strong {
+      color: #b45309;
+    }
+
+    .pvb-diff-box .diff-highlight {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .pvb-what-extra {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .pvb-what-extra ul {
+      margin-top: 6px;
+      padding-left: 16px;
+      line-height: 1.8;
+    }
+
     /* ===== こんな会社向け ===== */
     .recommend {
       display: flex;
@@ -330,8 +462,8 @@
     <div class="card card-manus">
       <div class="card-logo">Manus</div>
       <div class="card-tagline">業務を丸ごと自動化したい組織向け</div>
-      <div class="card-price">クレジット制</div>
-      <div class="card-price-sub">チームで共有プール。詳細は要問合せ</div>
+      <div class="card-price">$20〜 / 人・月<br><span style="font-size:1rem;">（約3,000円〜）</span></div>
+      <div class="card-price-sub">Teamプラン（年払い）。クレジットをチームで共有</div>
       <ul class="card-features">
         <li>指示するだけで調査〜納品まで自動実行</li>
         <li>最大20タスクを同時並列処理</li>
@@ -342,10 +474,10 @@
     </div>
 
     <div class="card card-gemini">
-      <div class="card-logo">Gemini Enterprise（Google）</div>
+      <div class="card-logo">Gemini（Google Workspace）</div>
       <div class="card-tagline">Googleツールを使っている組織向け</div>
-      <div class="card-price">$14〜 / 人・月<br><span style="font-size:1rem;">（約2,100円〜）</span></div>
-      <div class="card-price-sub">Business版（年払い）。Standard以上はカスタム</div>
+      <div class="card-price">¥640〜 / 人・月</div>
+      <div class="card-price-sub">Workspace Starterプラン（年払い）。Gemini AI込み</div>
       <ul class="card-features">
         <li>Gmail・Docs・Sheets・Meetに直接AI搭載</li>
         <li>社内データを使った検索・分析</li>
@@ -353,6 +485,220 @@
         <li>Deep Research・NotebookLM利用可</li>
         <li>Google Workspace準拠のセキュリティ</li>
       </ul>
+    </div>
+
+  </div>
+
+  <!-- ===== 個人vs法人 比較 ===== -->
+  <p class="section-label">個人契約 vs 法人契約</p>
+  <h2>個人で入るのと会社で入るのは何が違う？</h2>
+
+  <div class="pvb-section">
+    <div class="pvb-tabs">
+      <button class="pvb-tab active" onclick="showPvb('pvb-claude', this)">🟠 Claude</button>
+      <button class="pvb-tab" onclick="showPvb('pvb-manus', this)">🔵 Manus</button>
+      <button class="pvb-tab" onclick="showPvb('pvb-gemini', this)">🟢 Gemini</button>
+    </div>
+
+    <!-- Claude -->
+    <div class="pvb-panel active" id="pvb-claude">
+      <div class="pvb-grid">
+
+        <div class="pvb-block">
+          <h3 style="color:#d97706;">🟠 Claudeのプラン一覧</h3>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">無料プラン</div>
+            <div class="pvb-plan-desc">基本機能のみ。使用量に上限あり</div>
+            <div class="pvb-plan-price">
+              <span class="price-main" style="color:#16a34a;">$0</span>
+              <span class="price-sub">無料</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Pro（個人）</div>
+            <div class="pvb-plan-desc">個人向け。使用量5倍。1人用</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$20/月</span>
+              <span class="price-sub">約3,000円</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Max（個人）</div>
+            <div class="pvb-plan-desc">個人向けヘビーユーザー用。使用量最大20倍</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$100〜200/月</span>
+              <span class="price-sub">約15,000〜30,000円</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Team（法人）</div>
+            <div class="pvb-plan-desc">複数人向け。管理機能・共有プロジェクト付き。最低5名〜</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$25/人・月</span>
+              <span class="price-sub">約3,750円（年払い）</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Enterprise（法人）</div>
+            <div class="pvb-plan-desc">大企業向け。SSO・監査ログ・HIPAA対応。要問合せ</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">要問合せ</span>
+              <span class="price-sub">$20/人〜（目安）</span>
+            </div>
+          </div>
+
+          <div class="pvb-diff-box">
+            <strong>個人Pro（$20）と法人Team（$25/人）の差：1人あたり月+$5（約+750円）</strong><br>
+            <br>
+            法人プランで追加される主な機能：
+            <ul style="margin-top:6px; padding-left:16px; line-height:1.8; font-size:0.8rem;">
+              <li>チーム全員でプロジェクト・会話を共有できる</li>
+              <li>管理者が全アカウントを一括管理できる</li>
+              <li>請求を会社の1本にまとめられる</li>
+              <li>Slack・Google Workspaceとの連携強化</li>
+            </ul>
+            <br>
+            <span class="diff-highlight">結論：1人あたりの差は月750円。チームで使うなら法人プランの方が管理しやすい。</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Manus -->
+    <div class="pvb-panel" id="pvb-manus">
+      <div class="pvb-grid">
+
+        <div class="pvb-block">
+          <h3 style="color:#2563eb;">🔵 Manusのプラン一覧</h3>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">無料プラン</div>
+            <div class="pvb-plan-desc">毎日300クレジット。基本機能のみ</div>
+            <div class="pvb-plan-price">
+              <span class="price-main" style="color:#16a34a;">$0</span>
+              <span class="price-sub">無料</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Starter（個人）</div>
+            <div class="pvb-plan-desc">個人向け。月4,000クレジット。約27タスク分</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$19/月</span>
+              <span class="price-sub">約2,850円</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Pro（個人）</div>
+            <div class="pvb-plan-desc">個人向けヘビーユーザー。月40,000クレジット。約267タスク分</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$199/月</span>
+              <span class="price-sub">約29,850円</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Team（法人）</div>
+            <div class="pvb-plan-desc">複数人向け。クレジットをチーム全体で共有。管理ダッシュボード付き</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$20/人・月</span>
+              <span class="price-sub">約3,000円（年払い）</span>
+            </div>
+          </div>
+
+          <div class="pvb-diff-box">
+            <strong>個人Starter（$19）と法人Team（$20/人）の差：1人あたり月+$1（約+150円）</strong><br>
+            <br>
+            法人プランで追加される主な機能：
+            <ul style="margin-top:6px; padding-left:16px; line-height:1.8; font-size:0.8rem;">
+              <li>クレジットをチーム全員で共有できる（使い切りにくい）</li>
+              <li>管理者ダッシュボードで使用状況を把握できる</li>
+              <li>請求を会社の1本にまとめられる</li>
+              <li>SOC 2準拠のセキュリティ・学習データ利用なし</li>
+            </ul>
+            <br>
+            <span class="diff-highlight">結論：個人プランとほぼ同額。チームで使うなら法人プランが断然お得。</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Gemini -->
+    <div class="pvb-panel" id="pvb-gemini">
+      <div class="pvb-grid">
+
+        <div class="pvb-block">
+          <h3 style="color:#16a34a;">🟢 Geminiのプラン一覧</h3>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">無料版</div>
+            <div class="pvb-plan-desc">Googleアカウントがあれば使える基本版</div>
+            <div class="pvb-plan-price">
+              <span class="price-main" style="color:#16a34a;">$0</span>
+              <span class="price-sub">無料</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Google AI Pro（個人）</div>
+            <div class="pvb-plan-desc">個人向け高機能版（旧Gemini Advanced）。Gemini 2.5 Pro利用可</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">$19.99/月</span>
+              <span class="price-sub">約3,000円</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Workspace Starter（法人）</div>
+            <div class="pvb-plan-desc">法人向け最安値。Gmail・Docs・Meet＋Gemini AI込み</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">¥640/人・月</span>
+              <span class="price-sub">（年払い）</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Workspace Standard（法人）</div>
+            <div class="pvb-plan-desc">Starterより高機能なGemini AI。NotebookLM利用可</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">¥1,280/人・月</span>
+              <span class="price-sub">（年払い）</span>
+            </div>
+          </div>
+
+          <div class="pvb-plan-row">
+            <div class="pvb-plan-name">Workspace Plus（法人）</div>
+            <div class="pvb-plan-desc">大容量ストレージ・高度なセキュリティ・Vault付き</div>
+            <div class="pvb-plan-price">
+              <span class="price-main">¥2,000/人・月</span>
+              <span class="price-sub">（年払い）</span>
+            </div>
+          </div>
+
+          <div class="pvb-diff-box">
+            <strong>個人AI Pro（約3,000円）と法人Workspace Starter（¥640）の差：月▲2,360円も安い</strong><br>
+            <br>
+            法人Starterで使えるもの：
+            <ul style="margin-top:6px; padding-left:16px; line-height:1.8; font-size:0.8rem;">
+              <li>会社ドメインのGmail（@会社名.com）</li>
+              <li>GmailのAIアシスタント（Gemini）</li>
+              <li>Google Meet・Drive・Docs・Sheets・Slides</li>
+              <li>30GBのクラウドストレージ</li>
+            </ul>
+            <br>
+            <span class="diff-highlight">結論：Geminiは個人より法人の方が圧倒的に安い。Googleツールを使うなら法人契約一択。</span>
+          </div>
+        </div>
+
+      </div>
     </div>
 
   </div>
@@ -382,33 +728,33 @@
             <span class="sim-total-price">約9万円</span>
           </div>
           <div class="sim-total-sub">$600 × 150円 = 90,000円</div>
-          <p class="sim-note">※ 最低5名からの契約が必要。2名の場合はProプラン（$20/人・月）が現実的な選択肢。</p>
+          <p class="sim-note">※ Teamプランは最低5名から。2名の場合はProプラン（$20/人・月）が現実的。その場合は年間72,000円。</p>
         </div>
 
         <div class="sim-card sim-card-manus">
-          <div class="sim-service">🔵 Manus（Teamプラン）</div>
-          <div class="sim-row"><span>1人あたりの月額</span><span>クレジット制（要問合せ）</span></div>
+          <div class="sim-service">🔵 Manus（Teamプラン・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$20（約3,000円）</span></div>
           <div class="sim-row"><span>アカウント数</span><span>2人</span></div>
-          <div class="sim-row"><span>クレジットプール</span><span>2人分を共有</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$40（約6,000円）</span></div>
           <div class="sim-total">
-            <span class="sim-total-label">月額目安</span>
-            <span class="sim-total-price">要問合せ</span>
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約7.2万円</span>
           </div>
-          <div class="sim-total-sub">公式サイトよりお問い合わせください</div>
-          <p class="sim-note">※ 個人Proプランは$39/月（約5,850円）。2人なら$78（約11,700円）/月が目安。</p>
+          <div class="sim-total-sub">$480 × 150円 = 72,000円</div>
+          <p class="sim-note">※ クレジットは2人で共有（月8,000クレジット）。個人Starterより1人あたり月150円増。</p>
         </div>
 
         <div class="sim-card sim-card-gemini">
-          <div class="sim-service">🟢 Gemini Enterprise Business（年払い）</div>
-          <div class="sim-row"><span>1人あたりの月額</span><span>$14（約2,100円）</span></div>
+          <div class="sim-service">🟢 Gemini（Workspace Standard・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>¥1,280</span></div>
           <div class="sim-row"><span>アカウント数</span><span>2人</span></div>
-          <div class="sim-row"><span>月額合計</span><span>$28（約4,200円）</span></div>
+          <div class="sim-row"><span>月額合計</span><span>¥2,560</span></div>
           <div class="sim-total">
             <span class="sim-total-label">年間合計</span>
-            <span class="sim-total-price">約5万円</span>
+            <span class="sim-total-price">約3.1万円</span>
           </div>
-          <div class="sim-total-sub">$336 × 150円 = 50,400円</div>
-          <p class="sim-note">※ 1名から契約可能。Google Workspaceの別途契約は含まず。</p>
+          <div class="sim-total-sub">¥1,280 × 2人 × 12か月 = 30,720円</div>
+          <p class="sim-note">※ Google Workspaceの全ツール（Gmail・Drive・Meet等）込みの価格。</p>
         </div>
 
       </div>
@@ -428,33 +774,33 @@
             <span class="sim-total-price">約22.5万円</span>
           </div>
           <div class="sim-total-sub">$1,500 × 150円 = 225,000円</div>
-          <p class="sim-note">※ Teamプランは最低5名から。5名がちょうど最小契約単位。</p>
+          <p class="sim-note">※ 5名がTeamプランの最低契約人数。</p>
         </div>
 
         <div class="sim-card sim-card-manus">
-          <div class="sim-service">🔵 Manus（個人Proプラン×5人の参考値）</div>
-          <div class="sim-row"><span>1人あたりの月額</span><span>$39（約5,850円）</span></div>
+          <div class="sim-service">🔵 Manus（Teamプラン・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$20（約3,000円）</span></div>
           <div class="sim-row"><span>アカウント数</span><span>5人</span></div>
-          <div class="sim-row"><span>月額合計</span><span>$195（約29,250円）</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$100（約15,000円）</span></div>
           <div class="sim-total">
-            <span class="sim-total-label">年間合計（参考）</span>
-            <span class="sim-total-price">約35万円</span>
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約18万円</span>
           </div>
-          <div class="sim-total-sub">$2,340 × 150円 = 351,000円</div>
-          <p class="sim-note">※ Teamプランはクレジット共有でより効率的になる場合あり。詳細は要問合せ。</p>
+          <div class="sim-total-sub">$1,200 × 150円 = 180,000円</div>
+          <p class="sim-note">※ クレジットは5人で共有（月20,000クレジット＝約133タスク分）。</p>
         </div>
 
         <div class="sim-card sim-card-gemini">
-          <div class="sim-service">🟢 Gemini Enterprise Business（年払い）</div>
-          <div class="sim-row"><span>1人あたりの月額</span><span>$14（約2,100円）</span></div>
+          <div class="sim-service">🟢 Gemini（Workspace Standard・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>¥1,280</span></div>
           <div class="sim-row"><span>アカウント数</span><span>5人</span></div>
-          <div class="sim-row"><span>月額合計</span><span>$70（約10,500円）</span></div>
+          <div class="sim-row"><span>月額合計</span><span>¥6,400</span></div>
           <div class="sim-total">
             <span class="sim-total-label">年間合計</span>
-            <span class="sim-total-price">約12.6万円</span>
+            <span class="sim-total-price">約7.7万円</span>
           </div>
-          <div class="sim-total-sub">$840 × 150円 = 126,000円</div>
-          <p class="sim-note">※ Google Workspaceの別途契約は含まず。</p>
+          <div class="sim-total-sub">¥1,280 × 5人 × 12か月 = 76,800円</div>
+          <p class="sim-note">※ Google Workspaceの全ツール（Gmail・Drive・Meet等）込みの価格。</p>
         </div>
 
       </div>
@@ -474,33 +820,33 @@
             <span class="sim-total-price">約45万円</span>
           </div>
           <div class="sim-total-sub">$3,000 × 150円 = 450,000円</div>
-          <p class="sim-note">※ 20名を超える場合はEnterpriseプラン（$20/人+従量課金）が割安になる可能性あり。</p>
+          <p class="sim-note">※ 大規模利用の場合はEnterpriseプランで交渉すると割引あり。</p>
         </div>
 
         <div class="sim-card sim-card-manus">
-          <div class="sim-service">🔵 Manus（個人Proプラン×10人の参考値）</div>
-          <div class="sim-row"><span>1人あたりの月額</span><span>$39（約5,850円）</span></div>
+          <div class="sim-service">🔵 Manus（Teamプラン・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>$20（約3,000円）</span></div>
           <div class="sim-row"><span>アカウント数</span><span>10人</span></div>
-          <div class="sim-row"><span>月額合計</span><span>$390（約58,500円）</span></div>
+          <div class="sim-row"><span>月額合計</span><span>$200（約30,000円）</span></div>
           <div class="sim-total">
-            <span class="sim-total-label">年間合計（参考）</span>
-            <span class="sim-total-price">約70万円</span>
+            <span class="sim-total-label">年間合計</span>
+            <span class="sim-total-price">約36万円</span>
           </div>
-          <div class="sim-total-sub">$4,680 × 150円 = 702,000円</div>
-          <p class="sim-note">※ Teamプランではクレジット共有により、使用量に応じてコスト最適化が可能。</p>
+          <div class="sim-total-sub">$2,400 × 150円 = 360,000円</div>
+          <p class="sim-note">※ クレジットは10人で共有（月40,000クレジット＝約267タスク分）。</p>
         </div>
 
         <div class="sim-card sim-card-gemini">
-          <div class="sim-service">🟢 Gemini Enterprise Business（年払い）</div>
-          <div class="sim-row"><span>1人あたりの月額</span><span>$14（約2,100円）</span></div>
+          <div class="sim-service">🟢 Gemini（Workspace Standard・年払い）</div>
+          <div class="sim-row"><span>1人あたりの月額</span><span>¥1,280</span></div>
           <div class="sim-row"><span>アカウント数</span><span>10人</span></div>
-          <div class="sim-row"><span>月額合計</span><span>$140（約21,000円）</span></div>
+          <div class="sim-row"><span>月額合計</span><span>¥12,800</span></div>
           <div class="sim-total">
             <span class="sim-total-label">年間合計</span>
-            <span class="sim-total-price">約25.2万円</span>
+            <span class="sim-total-price">約15.4万円</span>
           </div>
-          <div class="sim-total-sub">$1,680 × 150円 = 252,000円</div>
-          <p class="sim-note">※ Google Workspaceの別途契約は含まず。</p>
+          <div class="sim-total-sub">¥1,280 × 10人 × 12か月 = 153,600円</div>
+          <p class="sim-note">※ Google Workspaceの全ツール（Gmail・Drive・Meet等）込みの価格。</p>
         </div>
 
       </div>
@@ -521,10 +867,22 @@
       </thead>
       <tbody>
         <tr>
-          <td>月額料金（目安）</td>
-          <td>$25〜/人<br>（約3,750円〜）</td>
-          <td>クレジット制<br>（要問合せ）</td>
-          <td>$14〜/人<br>（約2,100円〜）</td>
+          <td>個人プラン</td>
+          <td>Pro: $20/月（約3,000円）<br>Max: $100〜200/月</td>
+          <td>Starter: $19/月（約2,850円）<br>Pro: $199/月</td>
+          <td>Google AI Pro: $19.99/月（約3,000円）</td>
+        </tr>
+        <tr>
+          <td>法人プラン</td>
+          <td>Team: $25/人・月（約3,750円）<br>Enterprise: 要問合せ</td>
+          <td>Team: $20/人・月（約3,000円）<br>Enterprise: 要問合せ</td>
+          <td>Starter: ¥640〜<br>Standard: ¥1,280〜<br>Plus: ¥2,000〜</td>
+        </tr>
+        <tr>
+          <td>個人→法人の差額</td>
+          <td>+$5/人・月（約+750円）</td>
+          <td>+$1/人・月（約+150円）</td>
+          <td>▲約2,360円/人・月（法人の方が安い）</td>
         </tr>
         <tr>
           <td>何ができるか（一言）</td>
@@ -533,46 +891,22 @@
           <td>Googleアプリ全体にAIが溶け込む「インフラ強化」</td>
         </tr>
         <tr>
-          <td>得意なこと</td>
-          <td>長文の要約・翻訳・コーディング・複雑な推論</td>
-          <td>リサーチ→分析→資料作成→アプリ構築を一気通貫</td>
-          <td>メール作成・議事録・スライド・社内データ検索</td>
+          <td>法人プランの追加価値</td>
+          <td>チーム共有・管理者機能・一括請求・Slack連携強化</td>
+          <td>クレジット共有プール・管理ダッシュボード・一括請求</td>
+          <td>会社ドメインのメール・全Googleツール・セキュリティ強化</td>
         </tr>
         <tr>
-          <td>使い方のイメージ</td>
-          <td>チャット画面で質問・指示する</td>
-          <td>タスクを投げると自動で完成物を返してくれる</td>
-          <td>GmailやDocsを開くとAIが横にいる</td>
-        </tr>
-        <tr>
-          <td>既存ツール連携</td>
-          <td>Slack・Google Workspace・Microsoft 365</td>
-          <td>GitHub・Notion・Slack・Google Calendar</td>
-          <td>Google全製品・Salesforce・Microsoft 365</td>
-        </tr>
-        <tr>
-          <td>セキュリティ</td>
-          <td>SSO・監査ログ・HIPAA対応（Enterprise）</td>
-          <td>SOC 2準拠・学習データ利用なし</td>
-          <td>Google Workspace準拠・VPC制御（上位プラン）</td>
-        </tr>
-        <tr>
-          <td>向いている規模</td>
-          <td>5名〜大規模</td>
-          <td>チーム〜大規模</td>
-          <td>1名〜大規模（300名以上はEnterpriseへ）</td>
-        </tr>
-        <tr>
-          <td>学習コスト</td>
-          <td>低〜中（チャット形式で直感的）</td>
-          <td>中（タスク設計に慣れが必要）</td>
-          <td>低（使い慣れたGoogleアプリの延長）</td>
+          <td>最低契約人数</td>
+          <td>Team: 5名〜</td>
+          <td>制限なし（1名〜）</td>
+          <td>制限なし（1名〜）</td>
         </tr>
         <tr>
           <td>無料トライアル</td>
           <td>なし（個人Freeプランあり）</td>
           <td>あり（Freeプランあり）</td>
-          <td>30日間無料トライアルあり</td>
+          <td>14日間無料トライアルあり</td>
         </tr>
       </tbody>
     </table>
@@ -607,15 +941,24 @@
 
   <!-- ===== 注釈 ===== -->
   <p class="note">
-    ※ 料金は2026年3月時点の公式情報をもとに作成。1ドル＝150円換算。<br>
+    ※ 料金は2026年3月時点の公式情報をもとに作成。ドル表記は1ドル＝150円換算。<br>
     実際の契約金額は規模・契約条件により異なります。最新情報は各社公式サイトをご確認ください。<br>
-    Manus Teamプランの詳細料金は <a href="https://manus.im/team" target="_blank">manus.im/team</a> よりお問合せください。
+    Claude: <a href="https://claude.com/pricing" target="_blank">claude.com/pricing</a> ／
+    Manus: <a href="https://manus.im/pricing" target="_blank">manus.im/pricing</a> ／
+    Gemini: <a href="https://workspace.google.com/pricing" target="_blank">workspace.google.com/pricing</a>
   </p>
 
   <script>
     function showSim(id, btn) {
       document.querySelectorAll('.sim-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.sim-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function showPvb(id, btn) {
+      document.querySelectorAll('.pvb-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.pvb-tab').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
     }
